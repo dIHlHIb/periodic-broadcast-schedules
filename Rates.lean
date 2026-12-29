@@ -1,7 +1,7 @@
 import Cost
 import Window
-/- The proposed all-parameter theorem, stated as a proposition, WITHOUT a proof.
-   This file adds no axiom. AI-generated, no human review. -/
+/- The scheduling theorem proved in Goal.lean.
+   AI-generated, no human review. -/
 namespace Broadcast.Rates
 open Classical
 
@@ -61,5 +61,4 @@ def BankTable : Prop :=
         Window.localBound (fun a => !((rows a).take (384*k)).any (good i)) (2^(2*u)) u k
 
 def Goal : Prop := ∃ C : Nat, 0 < C ∧ Achieve C ∧ Converse C
-#print Goal
 end Broadcast.Rates

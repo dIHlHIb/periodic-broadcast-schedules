@@ -1,6 +1,6 @@
 # Eight slots, eight bits, three transmissions
 
-AI-generated proof and finite witness. No human review.
+The upper bound is a [finite enumeration](finite_tests.py). The nonlinear lower bound is a paper proof with independent [graph](crosscheck/finite.py) and [incidence](crosscheck/neighbors.py) checks. AI generated the proof and tests. No human has reviewed them.
 
 **Three bits are necessary and sufficient** to serve every one of the 255 nonempty unknown sets on eight bits with at most two misses per receiver in every eight consecutive slots. This uses the fresh-word guarantee of [the scheduling theorem](Schedule.md). The lower bound even permits arbitrary nonlinear coding and observation-dependent packet choices. The finite optimum for the weaker repeated-word test is not asserted.
 
@@ -33,6 +33,6 @@ The sum of h(w)(h(w)−1)/2 is smallest when the integers differ by at most one,
 
 ## A separate check and two traps
 
-For binary linear rows u,v a fixed receiver can recover exactly if some row among u,v,u XOR v meets its unknowns once. Indeed the observation after subtracting known values is the restriction of the two-row map. A coordinate is fixed on a fiber precisely if its unit row is in that restricted span. If none is fixed, even choosing the index after seeing the observation cannot help. The checker tests all 65,536 ordered pairs. At most 40 of the 56 receivers with two or six unknowns are served in any slot, below the required average of 42. This smaller search space alone would not justify the nonlinear lower bound.
+For binary linear rows u,v a fixed receiver can recover exactly if some row among u,v,u XOR v meets its unknowns once. Indeed the observation after subtracting known values is the restriction of the two-row map. A coordinate is fixed on a fiber precisely if its unit row is in that restricted span. If none is fixed, even choosing the index after seeing the observation cannot help. [The mask search](finite_tests.py) tests all 65,536 ordered pairs. [The column count](crosscheck/finite.py) checks the result by multiplicities. At most 40 of the 56 receivers with two or six unknowns are served in any slot, below the required average of 42. This smaller search space alone would not justify the nonlinear lower bound.
 
 Aligned blocks do not suffice. The cyclic failure trace 0000001111000000 has two failures in each aligned eight-slot block and four in one shifted block. And a majority vote on returned pairs need not work. On the all-zero word, three entries could return distinct correct pairs (0,0), (1,0), (2,0) and a fourth return (3,1). No pair has a majority. Equation (1) in [Schedule](Schedule.md) uses counting instead.

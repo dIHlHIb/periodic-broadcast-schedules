@@ -1,6 +1,8 @@
-# Release notes for 1.0.0
+# Release notes for 1.1.0
 
-* [The scheduling theorem](Schedule.md) treats fresh words in consecutive slots. Its converse only needs a window with a repeated word. [The eight-bit optimum](Eight.md) uses the stronger fresh-word hypothesis in the converse.
-* [The nesting construction](Proof.md) and [single-bank table proof](BankTable.md) have Lean counterparts. The [verification guide](VERIFICATION.md) identifies the parts of the full rate theorem that remain hand arguments.
-* Finite checks include crossing a period boundary, removing a required hit, shorter prefixes across several classes and windows longer than a period. [An alternative proof](Alternative.md) derives the two headline regimes separately.
-* See the [literature notes](Literature.md) for earlier nesting, decoder and scalar-linear results, and the [licence](LICENSE) and [citation](CITATION.cff) for reuse.
+Lean 4.19.0 now proves the [general scheduling theorem](Goal.lean), `Broadcast.Rates.goal`. The following steps are newly machine-checked.
+
+* [`achieve`](Achieve.lean) constructs the banks and combines all receiver classes in one periodic table chosen before the window and miss allowance. [`common_table`](Optimal.lean) verifies XOR recovery on every input sequence.
+* [`converse`](Goal.lean) proves both terms of the lower bound with a prescribed number of input bits, for arbitrary deterministic encoders. It needs only a single window tested on repeated words.
+* [`optimum`](Optimal.lean) bounds the minimum uniform bit budget. [`zero_misses` and `quarter_misses`](Regimes.lean) give the integer inequalities for the two headline rates.
+* [`period_necessary`](Period.lean) proves a lower bound on the period of tables meeting the cost guarantee across budgets.

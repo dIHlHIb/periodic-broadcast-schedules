@@ -38,6 +38,5 @@ theorem everyBudget (n B : Nat) (hn : 1024 ≤ n) (hb : 2^(B-1) < n) :
   change B*B ≤ 1600*16^i at sq
   omega
 
-#print axioms quadratic
 #print axioms everyBudget
 end Broadcast

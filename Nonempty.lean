@@ -44,7 +44,10 @@ theorem badZero (c : Code (Fin 1) 2 (2^0)) : ¬ allows lone [c] 0 := by
   have bad : (0:Fin 2) = 1 := (ok x).2.symm.trans ((congrArg Prod.snd eq).trans (ok y).2)
   exact (by decide : (0:Fin 2) ≠ 1) bad
 
+/-- info: (2, 2, 7, 36) -/
+#guard_msgs in
 #eval (price 1 1 1 0, E 255 8 2, A 8 2, price 8 255 8 2)
+
 #print axioms goodList
 #print axioms badZero
 

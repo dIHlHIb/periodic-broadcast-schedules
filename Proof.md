@@ -1,6 +1,8 @@
 # A quadratic nesting construction for pliable index coding
 
-Research draft. AI generated the mathematics, proofs and text. No human has reviewed it.
+AI generated the mathematics, proofs and text. No human has reviewed it.
+
+[`Broadcast.quadratic`](Result.lean) proves the finite counting bound below. [`Broadcast.everyBudget`](Budget.lean) gives the integer budget version. Averaging over random coins, padding to exactly n receivers and converting to logarithms are paper arguments.
 
 ## Statement
 
